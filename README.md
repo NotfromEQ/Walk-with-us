@@ -4,8 +4,6 @@
 
 **Walk With Us** is an end-to-end cultural tourism and heritage preservation platform designed to capture, transcribe, and translate local stories and regional dialects into a verified **Human Map**. By integrating a **Human-in-the-Loop (HITL)** verification workflow with local elders and community leaders, the system ensures cultural accuracy and prevents AI hallucination[cite: 1, 2].
 
-![System Concept](assets/concept-flow.png)
-
 ---
 
 ## Project Status (Prototype & Architecture Ready)
@@ -18,8 +16,6 @@
 ## System Architecture & Data Flywheel
 
 The platform operates on a 3-phase **Cultural Data Flywheel**[cite: 2]:
-
-![Data Flywheel](assets/data-flywheel.png)
 
 1. **Phase 1: Multi-Source Data Ingestion**[cite: 2]
    * Captures spoken local narratives via an Audio Capture Prototype alongside a crowdsourced regional lexicon[cite: 2].
@@ -41,12 +37,3 @@ The platform operates on a 3-phase **Cultural Data Flywheel**[cite: 2]:
 * **Evaluation:** Character Error Rate (CER) & Hallucination Tracking[cite: 2]
 
 ---
-
-## Repository Structure
-```text
-├── prototype/          # Links and documentation for the Lovable UI prototype
-├── pipeline/
-│   ├── preprocessing/  # Audio segmentation and lexicon formatting scripts
-│   ├── train_asr.py    # Fine-tuning script for wav2vec 2.0
-│   └── evaluate.py     # CER and hallucination rate evaluation pipeline
-└── assets/             # Architecture diagrams and UI screenshots
