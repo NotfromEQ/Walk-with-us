@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Walk with Us — Southern Thai Glossary</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">WALK WITH US · PROTOTYPE</p>
+        <h1>คำเล่าใต้</h1>
+        <p class="intro">ค้นหาคำภาษาปักษ์ใต้ พร้อมความหมายไทยกลางและที่มาของข้อมูล</p>
+      </div>
+      <p class="hero-note">ทุกคำมีบริบท<br>ทุกบริบทมีคนเล่า</p>
+    </header>
+
+    <section class="search-section" aria-label="ค้นหาคำศัพท์">
+      <label for="search">ค้นหาคำใต้หรือคำไทยกลาง</label>
+      <div class="search-row">
+        <input id="search" type="search" placeholder="เช่น กิ๋น, กิน, หม้าย" autocomplete="off">
+        <button id="clear-search" type="button">ล้าง</button>
+      </div>
+      <p id="result-summary" class="result-summary" aria-live="polite"></p>
+    </section>
+
+    <section class="model-section" aria-labelledby="model-title">
+      <div class="model-heading">
+        <div>
+          <p class="eyebrow">PHASE 1 · CULTURAL LEXICON ENGINE</p>
+          <h2 id="model-title">โมเดลแปลงภาษาใต้เป็นไทยกลาง</h2>
+          <p>พิมพ์คำหรือประโยคภาษาใต้ แล้วโมเดลต้นแบบจะเลือกคำหรือวลีที่ตรงที่สุดจากคลังศัพท์ชุมชน พร้อมบอกระดับความมั่นใจ</p>
+        </div>
+        <div class="model-badge"><strong>Model v0.1</strong><span>Lexicon + phrase matching</span></div>
+      </div>
+      <label for="model-input">ข้อความภาษาใต้</label>
+      <div class="model-input-row">
+        <textarea id="model-input" rows="3" placeholder="เช่น หลบบ้าน หรือ เรารักสู"></textarea>
+        <button id="run-model" type="button">แปลงข้อความ</button>
+      </div>
+      <div id="model-output" class="model-output empty" aria-live="polite">ผลลัพธ์จากโมเดลจะแสดงตรงนี้</div>
+      <div id="model-meta" class="model-meta" hidden><span id="model-confidence"></span><span id="model-evidence"></span></div>
+    </section>
+
+    <section class="voice-section" aria-labelledby="roadmap-title">
+      <div class="whisper-demo">
+        <p class="eyebrow">MODEL ROADMAP · CULTURAL DATA FLYWHEEL</p>
+        <h2 id="roadmap-title">จากคำเล่าสู่โมเดลภาษาใต้ที่ชุมชนยืนยัน</h2>
+        <p>Phase 1 ใช้ Cultural Lexicon Engine แปลงคำและวลีที่มีแหล่งอ้างอิงได้ทันที ส่วนโมเดลเสียงจะพัฒนาเมื่อมีชุดข้อมูลที่ผู้พูดให้ความยินยอม</p>
+        <div class="capture-demo" aria-labelledby="capture-title">
+          <div>
+            <p class="result-label">AUDIO CAPTURE PROTOTYPE</p>
+            <h3 id="capture-title">บันทึกเสียงสำหรับชุดข้อมูลชุมชน</h3>
+            <p>ทดลองบันทึกเสียงและยืนยันข้อความก่อนแปลงด้วย Lexicon Engine</p>
+          </div>
+          <div class="capture-actions">
+            <button id="record-start" type="button">● เริ่มบันทึก</button>
+            <button id="record-stop" type="button" disabled>หยุดบันทึก</button>
+          </div>
+          <p id="record-status" class="capture-status" aria-live="polite">พร้อมบันทึกเสียง</p>
+          <audio id="recording-preview" controls hidden></audio>
+          <label for="recorded-transcript">ข้อความที่ผู้บันทึก/ผู้รู้ยืนยัน</label>
+          <div class="capture-transcript">
+            <input id="recorded-transcript" type="text" placeholder="กรอกคำหรือประโยคภาษาใต้ที่พูดไว้">
+            <button id="convert-recording" type="button">แปลงด้วย Lexicon Engine</button>
+          </div>
+        </div>
+        <ol class="model-flow">
+          <li><strong>วันนี้ · Lexicon Engine</strong><span>ค้นหาและแปลงคำ/วลีใต้เป็นไทยกลาง พร้อมหลักฐานคำที่จับคู่</span></li>
+          <li><strong>เก็บข้อมูลอย่างยินยอม</strong><span>เสียงภาษาใต้ + คำถอด + คำแปลที่ปราชญ์ชุมชนตรวจสอบ</span></li>
+          <li><strong>Phase 2 · Fine-tune wav2vec 2.0</strong><span>ปรับโมเดลให้เข้าใจสำเนียงใต้จาก ground truth ของชุมชน</span></li>
+          <li><strong>ประเมินกับชุมชน</strong><span>วัด Character Error Rate และให้ผู้รู้ท้องถิ่นยืนยันผลลัพธ์กับชุดทดสอบที่มีเฉลยจริง</span></li>
+        </ol>
+        <div class="roadmap-status">
+          <span>สถานะวันนี้: โมเดลแปลงคำพร้อมเดโม</span>
+          <span>สถานะความแม่นยำเสียง: ประเมินหลัง fine-tune ด้วยชุดทดสอบที่ยินยอมแล้ว</span>
+        </div>
+      </div>
+      <div class="legacy-voice" hidden>
+      <div class="voice-heading">
+        <div>
+          <p class="eyebrow">SPEECH PROTOTYPE</p>
+          <h2 id="voice-title">ฟังเสียงใต้ · เล่าเป็นไทยกลาง</h2>
+        </div>
+        <p>พูดสั้น ๆ แล้วให้ระบบจับข้อความ จากนั้นเทียบคำกับพจนานุกรมของชุมชน</p>
+      </div>
+      <div class="voice-controls">
+        <button id="start-listening" type="button">● เริ่มฟังเสียง</button>
+        <button id="stop-listening" type="button" disabled>หยุดฟัง</button>
+      </div>
+      <p id="voice-status" class="voice-status" aria-live="polite">พร้อมใช้งาน — แนะนำให้เปิดด้วย Chrome หรือ Edge ผ่าน Live Server</p>
+      <div class="voice-results">
+        <div>
+          <p class="result-label">ข้อความที่ระบบได้ยิน</p>
+          <p id="southern-transcript" class="voice-text empty">กด “เริ่มฟังเสียง” แล้วพูดประโยคภาษาปักษ์ใต้</p>
+        </div>
+        <div>
+          <p class="result-label">ไทยกลางจากพจนานุกรม</p>
+          <p id="thai-translation" class="voice-text empty">คำแปลจะแสดงตรงนี้</p>
+          <button id="speak-translation" type="button" class="speak-button" disabled>🔊 ฟังเสียงไทยกลาง</button>
+        </div>
+      </div>
+      <p class="voice-note">ต้นแบบนี้ใช้ระบบรู้จำเสียงของเบราว์เซอร์และคำศัพท์ในชุดข้อมูล ยังไม่ใช่โมเดลที่เทรนด้วยเสียงเจ้าของภาษาปักษ์ใต้</p>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <section aria-label="ผลลัพธ์คำศัพท์">
+        <div id="results" class="results"></div>
+      </section>
+
+      <aside class="contribute" aria-labelledby="contribute-title">
+        <p class="eyebrow">COMMUNITY QUEUE</p>
+        <h2 id="contribute-title">ช่วยรักษาคำเล่า</h2>
+        <p>พบคำที่ยังไม่มีความหมาย หรือมีความหมายต่างในพื้นที่ของคุณ? ส่งคำแนะนำไว้ให้ผู้รู้ในชุมชนตรวจสอบ</p>
+        <form id="contribution-form">
+          <label for="new-term">คำภาษาปักษ์ใต้</label>
+          <input id="new-term" name="term" required placeholder="คำหรือวลี">
+          <label for="new-gloss">ความหมายไทยกลาง</label>
+          <input id="new-gloss" name="gloss" required placeholder="ความหมาย">
+          <label for="province">พื้นที่หรือจังหวัด <span>(ไม่บังคับ)</span></label>
+          <input id="province" name="province" placeholder="เช่น ตรัง">
+          <button type="submit">ส่งให้ชุมชนตรวจ</button>
+        </form>
+        <p id="contribution-status" class="contribution-status" aria-live="polite"></p>
+      </aside>
+    </section>
+  </main>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
